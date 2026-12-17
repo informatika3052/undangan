@@ -1,0 +1,725 @@
+/* ==========================================================================
+   File: css/animation.css
+   Animasi & transisi elemen undangan — Tema Golden Espresso
+   Fokus: elegan, halus, hemat performa (transform + opacity)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Keyframes
+   -------------------------------------------------------------------------- */
+
+/* --- Reveal dasar --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Elegan: slide dari samping --- */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --- Ornamen emas: garis tumbuh --- */
+@keyframes lineGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes diamondPop {
+  0% {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(45deg) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Teks: huruf muncul bergiliran --- */
+@keyframes letterRise {
+  from {
+    opacity: 0;
+    transform: translateY(1em) rotateX(-60deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* --- Gerak dekoratif --- */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --- Shimmer emas (tombol, badge, garis) --- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes goldPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(201, 162, 39, 0);
+  }
+}
+
+/* --- Ikon musik berputar --- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Countdown: angka berganti --- */
+@keyframes tickPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+    color: #e8c874;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- Partikel emas melayang --- */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* --- Scroll cue --- */
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+
+/* --- Toast masuk --- */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* --- Denyut lembut untuk tombol emas --- */
+@keyframes softBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Reveal on scroll (hook: .reveal + .is-visible, delay via --delay)
+   -------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.9s var(--ease) var(--delay, 0s),
+    transform 0.9s var(--ease) var(--delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Varian arah (opsional — tambahkan class di HTML) */
+.reveal--left {
+  transform: translate3d(-36px, 0, 0);
+}
+.reveal--right {
+  transform: translate3d(36px, 0, 0);
+}
+.reveal--scale {
+  transform: scale(0.94);
+}
+
+.reveal--left.is-visible,
+.reveal--right.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+.reveal--scale.is-visible {
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   3. Cover — sampul undangan
+   -------------------------------------------------------------------------- */
+.cover__frame.reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.98);
+}
+
+.cover__frame.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Nama pengantin: huruf muncul satu per satu */
+.cover__names {
+  display: inline-block;
+}
+
+.cover__names .ch {
+  display: inline-block;
+  opacity: 0;
+  animation: letterRise 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 0.045s + 0.3s);
+}
+
+/* Ornamen emas: garis tumbuh + diamond pop */
+.cover .ornament__line {
+  transform-origin: center;
+  animation: lineGrow 0.9s var(--ease) 0.8s both;
+}
+
+.cover .ornament__diamond {
+  animation: diamondPop 0.7s var(--ease) 1.2s both;
+}
+
+/* Glow background: napas lembut */
+.cover__glow {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* Tombol buka undangan: denyut halus setelah masuk */
+.cover .btn--gold.is-visible,
+.cover .btn--gold {
+  animation: softBounce 2.6s ease-in-out 2s infinite;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero
+   -------------------------------------------------------------------------- */
+.hero__bg {
+  animation: slowZoom 22s ease-in-out infinite alternate;
+}
+
+.hero__scroll {
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+.hero__scroll span {
+  display: block;
+}
+
+/* Nama di hero — muncul setelah cover dibuka */
+.hero__names.reveal.is-visible {
+  animation: fadeUp 1.1s var(--ease) both;
+}
+
+.hero__eyebrow.reveal.is-visible {
+  animation: fadeIn 1s var(--ease) both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Countdown — angka berdenyut saat berubah
+   -------------------------------------------------------------------------- */
+.countdown__num.tick {
+  animation: tickPop 0.5s var(--ease);
+}
+
+.countdown__item {
+  transition:
+    border-color 0.4s var(--ease),
+    background 0.4s var(--ease);
+}
+
+.countdown__item:hover {
+  border-color: rgba(201, 162, 39, 0.7);
+  background: rgba(36, 24, 17, 0.55);
+}
+
+.countdown.is-done .countdown__num {
+  color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   6. Ornamen umum (di section head)
+   -------------------------------------------------------------------------- */
+.section__head .ornament {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s var(--ease) 0.2s,
+    transform 0.8s var(--ease) 0.2s;
+}
+
+.section__head.is-visible .ornament,
+.section__head .reveal.is-visible .ornament {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section__head .ornament__line {
+  transform-origin: center;
+}
+
+.section__head.is-visible .ornament__line,
+.section__head .reveal.is-visible .ornament__line {
+  animation: lineGrow 0.9s var(--ease) both;
+}
+
+.section__head.is-visible .ornament__diamond,
+.section__head .reveal.is-visible .ornament__diamond {
+  animation: diamondPop 0.7s var(--ease) 0.3s both;
+}
+
+/* --------------------------------------------------------------------------
+   7. Kartu (mempelai, acara, gift)
+   -------------------------------------------------------------------------- */
+.couple__card,
+.event,
+.gift {
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.couple__card:hover,
+.event:hover,
+.gift:hover {
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+/* Foto mempelai: efek ring emas muncul */
+.couple__photo {
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.6s var(--ease);
+}
+
+.couple__card:hover .couple__photo {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 0 10px rgba(201, 162, 39, 0.16),
+    0 12px 30px rgba(59, 42, 32, 0.22);
+}
+
+/* Amp (&) di antara mempelai — napas lembut */
+.couple__amp {
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   8. Timeline — tiap item muncul dari kiri, titik emas pop
+   -------------------------------------------------------------------------- */
+.timeline__item.reveal {
+  transform: translate3d(-20px, 12px, 0);
+}
+
+.timeline__item.reveal.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+.timeline__item::before {
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity 0.5s var(--ease) 0.25s,
+    transform 0.6s var(--ease) 0.25s;
+}
+
+.timeline__item.is-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Garis vertikal tumbuh */
+.timeline::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.2s var(--ease);
+}
+
+.timeline.is-visible::before,
+.timeline__item.is-visible:last-of-type ~ .timeline::before {
+  transform: scaleY(1);
+}
+
+/* Fallback: garis tumbuh saat item pertama terlihat */
+.timeline__item.is-visible ~ .timeline::before {
+  transform: scaleY(1);
+}
+
+/* --------------------------------------------------------------------------
+   9. Galeri — masuk bertahap, zoom lembut, ring emas
+   -------------------------------------------------------------------------- */
+.gallery__item.reveal {
+  transform: translateY(24px) scale(0.96);
+}
+
+.gallery__item.reveal.is-visible {
+  transform: translateY(0) scale(1);
+}
+
+.gallery__item img {
+  transition:
+    transform 0.9s var(--ease),
+    filter 0.5s var(--ease);
+}
+
+.gallery__item:hover img {
+  transform: scale(1.09);
+}
+
+.gallery__item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Lightbox: foto masuk lembut */
+.lightbox.is-open .lightbox__figure {
+  animation: fadeScale 0.5s var(--ease) both;
+}
+
+/* --------------------------------------------------------------------------
+   10. Tombol emas — shimmer & pulse
+   -------------------------------------------------------------------------- */
+.btn--gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3.6s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.btn--gold:hover {
+  animation: goldPulse 1.6s ease-out infinite;
+}
+
+.btn--outline:active,
+.btn--gold:active {
+  transform: scale(0.97);
+}
+
+/* Ripple saat tap */
+.btn--gold .ripple,
+.btn--outline .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: rippleOut 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleOut {
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Musik
+   -------------------------------------------------------------------------- */
+.music-toggle {
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+}
+
+.music-toggle.is-playing {
+  animation: goldPulse 2.4s ease-out infinite;
+}
+
+.music-toggle.is-playing .music-toggle__icon {
+  animation: spin 5s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   12. Toast
+   -------------------------------------------------------------------------- */
+.toast.is-visible {
+  animation: toastIn 0.4s var(--ease) both;
+}
+
+/* --------------------------------------------------------------------------
+   13. Pesan RSVP — muncul bertahap
+   -------------------------------------------------------------------------- */
+.message {
+  animation: fadeUp 0.6s var(--ease) both;
+}
+
+.message:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.message:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.message:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.message:nth-child(4) {
+  animation-delay: 0.14s;
+}
+.message:nth-child(5) {
+  animation-delay: 0.18s;
+}
+
+/* --------------------------------------------------------------------------
+   14. Partikel emas di cover (dekoratif ringan)
+   -------------------------------------------------------------------------- */
+.cover__glow::before,
+.cover__glow::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e8c874, transparent 70%);
+  opacity: 0;
+  animation: particleRise 14s linear infinite;
+}
+
+.cover__glow::before {
+  left: 18%;
+  bottom: -10px;
+  animation-delay: 1s;
+  box-shadow:
+    120px -200px 0 -2px rgba(232, 200, 116, 0.6),
+    260px -420px 0 -3px rgba(232, 200, 116, 0.4),
+    420px -640px 0 -2px rgba(232, 200, 116, 0.5);
+}
+
+.cover__glow::after {
+  right: 22%;
+  bottom: -10px;
+  animation-delay: 5s;
+  animation-duration: 18s;
+  box-shadow:
+    -100px -260px 0 -2px rgba(232, 200, 116, 0.5),
+    -240px -460px 0 -3px rgba(232, 200, 116, 0.4),
+    -380px -700px 0 -2px rgba(232, 200, 116, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   15. Scroll reveal berantai untuk elemen berurutan di dalam section
+   -------------------------------------------------------------------------- */
+.section.is-visible .reveal {
+  /* tidak dipakai, tapi hook kalau perlu */
+}
+
+/* Beri jeda bertingkat otomatis untuk kartu-kartu dalam grid */
+.gifts .gift.reveal:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.gifts .gift.reveal:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.gifts .gift.reveal:nth-child(3) {
+  transition-delay: 0.19s;
+}
+
+.events .event.reveal:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.events .event.reveal:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.gallery .gallery__item.reveal:nth-child(1) {
+  transition-delay: 0.04s;
+}
+.gallery .gallery__item.reveal:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.gallery .gallery__item.reveal:nth-child(3) {
+  transition-delay: 0.12s;
+}
+.gallery .gallery__item.reveal:nth-child(4) {
+  transition-delay: 0.16s;
+}
+.gallery .gallery__item.reveal:nth-child(5) {
+  transition-delay: 0.2s;
+}
+.gallery .gallery__item.reveal:nth-child(6) {
+  transition-delay: 0.24s;
+}
+
+/* --------------------------------------------------------------------------
+   16. Hormati preferensi: kurangi gerakan
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero__bg,
+  .cover__glow,
+  .cover__glow::before,
+  .cover__glow::after,
+  .hero__scroll,
+  .couple__amp,
+  .btn--gold::after {
+    animation: none !important;
+  }
+
+  .btn--gold:hover,
+  .music-toggle.is-playing {
+    animation: none !important;
+  }
+}

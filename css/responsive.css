@@ -1,0 +1,1027 @@
+/* ==========================================================================
+   File: css/responsive.css
+   Gaya responsif — MOBILE-FIRST (90% pengguna dari HP)
+   Breakpoint:
+     - 0    : HP kecil (320–479px)   → base
+     - 480  : HP standar/large phone
+     - 640  : HP landscape / phablet
+     - 768  : Tablet portrait
+     - 1024 : Tablet landscape / small desktop
+     - 1280 : Desktop lebar
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BASE — HP kecil (320–479px)
+   Aturan dasar: tap target ≥ 44px, padding lega, font terbaca
+   ========================================================================== */
+
+/* --- Safe area untuk HP ber-notch --- */
+body {
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+.cover,
+.hero,
+.footer {
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* --- Cover --- */
+.cover {
+  padding: 1.25rem 0.9rem;
+}
+
+.cover__frame {
+  width: 100%;
+  max-width: 100%;
+  padding: 2.4rem 1.2rem;
+}
+
+.cover__names {
+  font-size: clamp(2.4rem, 13vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.cover__eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+}
+
+.cover__date {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+}
+
+.cover__hint {
+  font-size: 0.58rem;
+  line-height: 1.55;
+  margin-top: 1.4rem;
+  padding-inline: 0.5rem;
+}
+
+/* Tombol buka undangan — tap friendly */
+.cover .btn {
+  width: 100%;
+  max-width: 280px;
+  padding: 1rem 1.5rem;
+  font-size: 0.74rem;
+  min-height: 48px;
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 100svh;
+  min-height: 100dvh;
+}
+
+.hero__content {
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.hero__eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+}
+
+.hero__names {
+  font-size: clamp(1.9rem, 8.5vw, 2.9rem);
+  line-height: 1.15;
+  padding-inline: 0.25rem;
+}
+
+.hero__date {
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+}
+
+.hero__scroll {
+  margin-top: 1.6rem;
+  font-size: 1.5rem;
+}
+
+/* --- Countdown — 4 kolom rapat & terbaca --- */
+.countdown {
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+  padding-inline: 0.25rem;
+}
+
+.countdown__item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.7rem 0.3rem;
+  border-radius: 12px;
+}
+
+.countdown__num {
+  font-size: 1.25rem;
+}
+
+.countdown__label {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+}
+
+.countdown__note {
+  font-size: 0.82rem;
+  padding-inline: 0.5rem;
+}
+
+/* --- Section umum --- */
+.section {
+  padding: 2.75rem 1.05rem;
+}
+
+.section__head {
+  margin-bottom: 2rem;
+  padding-inline: 0.25rem;
+}
+
+.section__eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+}
+
+.section__title {
+  font-size: clamp(1.45rem, 6.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.section__lead {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Ornamen lebih pas di layar kecil */
+.ornament {
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+}
+.ornament__line {
+  width: 46px;
+}
+.ornament__diamond {
+  width: 7px;
+  height: 7px;
+}
+
+/* --- Quote --- */
+.quote__arabic {
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  line-height: 1.95;
+  padding-inline: 0.25rem;
+}
+
+.quote__translation {
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.quote__source {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+}
+
+/* --- Mempelai — stack vertikal --- */
+.couple {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.couple__card {
+  padding: 1.9rem 1.15rem;
+  border-radius: 16px;
+}
+
+.couple__photo {
+  width: 112px;
+  height: 112px;
+  border-width: 2px;
+  box-shadow: 0 0 0 6px rgba(201, 162, 39, 0.12);
+}
+
+.couple__name {
+  font-size: 1.75rem;
+}
+
+.couple__role {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+}
+
+.couple__parents {
+  font-size: 0.92rem;
+}
+
+.couple__ig {
+  font-size: 0.64rem;
+}
+
+.couple__amp {
+  font-size: 2.4rem;
+  margin: 0.15rem 0;
+}
+
+/* --- Acara — stack --- */
+.events {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.event {
+  padding: 1.9rem 1.15rem;
+  border-radius: 16px;
+}
+
+.event__tag {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+}
+
+.event__date {
+  font-size: 1.15rem;
+}
+
+.event__time {
+  font-size: 0.72rem;
+}
+
+.event__venue {
+  font-size: 1.05rem;
+}
+
+.event__address {
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.event .btn--sm {
+  width: 100%;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0.75rem 1.2rem;
+}
+
+/* --- Timeline --- */
+.timeline {
+  padding-left: 1.9rem;
+}
+
+.timeline::before {
+  left: 5px;
+}
+
+.timeline__item {
+  padding-bottom: 1.75rem;
+}
+
+.timeline__item::before {
+  left: -1.9rem;
+  width: 10px;
+  height: 10px;
+  top: 0.35rem;
+}
+
+.timeline__year {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+}
+
+.timeline__title {
+  font-size: 1.1rem;
+}
+
+.timeline__text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* --- Galeri — 2 kolom di HP --- */
+.gallery {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+.gallery__item {
+  border-radius: 12px;
+  aspect-ratio: 3 / 4;
+}
+
+/* --- Gift — stack --- */
+.gifts {
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.gift {
+  padding: 1.6rem 1.1rem;
+  border-radius: 16px;
+}
+
+.gift__bank {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+}
+
+.gift__number {
+  font-size: 1.25rem;
+}
+
+.gift__holder {
+  font-size: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+
+.gift .btn--sm {
+  width: 100%;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0.75rem 1.2rem;
+}
+
+/* --- RSVP --- */
+.rsvp__form {
+  padding: 1.4rem 1.1rem;
+  border-radius: 16px;
+  gap: 0.9rem;
+}
+
+.field label {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-size: 16px; /* cegah iOS auto-zoom */
+  padding: 0.85rem 0.95rem;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.rsvp__form .btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 1rem 1.5rem;
+}
+
+.rsvp__note {
+  font-size: 0.62rem;
+}
+
+.rsvp__list-wrap {
+  margin-top: 1.9rem;
+}
+
+.rsvp__list-title {
+  font-size: 1rem;
+}
+
+.message {
+  padding: 0.95rem 1.05rem;
+  border-radius: 10px;
+}
+
+.message__name {
+  font-size: 0.95rem;
+}
+.message__text {
+  font-size: 0.92rem;
+}
+.message__time {
+  font-size: 0.6rem;
+}
+
+/* --- Footer --- */
+.footer {
+  padding: 3rem 1.05rem;
+}
+
+.footer__title {
+  font-size: clamp(2.2rem, 10vw, 3rem);
+}
+
+.footer__text {
+  font-size: 0.94rem;
+}
+
+/* --- Lightbox --- */
+.lightbox {
+  padding: 0.85rem;
+}
+
+.lightbox__figure {
+  max-width: 100%;
+  width: 100%;
+}
+
+.lightbox__figure img {
+  max-height: 72vh;
+  max-height: 72dvh;
+  width: auto;
+  margin-inline: auto;
+}
+
+.lightbox__figure figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+}
+
+.lightbox__close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.lightbox__nav--prev {
+  left: 0.75rem;
+}
+.lightbox__nav--next {
+  right: 0.75rem;
+}
+
+/* --- Musik --- */
+.music-toggle {
+  width: 46px;
+  height: 46px;
+  font-size: 1.05rem;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* --- Toast --- */
+.toast {
+  bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  font-size: 0.72rem;
+  padding: 0.7rem 1.1rem;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+
+/* --- Tombol umum --- */
+.btn {
+  font-size: 0.74rem;
+  padding: 0.95rem 1.7rem;
+  letter-spacing: 0.15em;
+}
+
+/* ==========================================================================
+   2. HP STANDAR / LARGE PHONE (≥ 480px)
+   ========================================================================== */
+@media (min-width: 480px) {
+  .cover__frame {
+    padding: 2.8rem 1.6rem;
+  }
+
+  .cover__names {
+    font-size: clamp(2.6rem, 11vw, 3.8rem);
+  }
+
+  .countdown__num {
+    font-size: 1.45rem;
+  }
+
+  .countdown__label {
+    font-size: 0.54rem;
+  }
+
+  .gallery {
+    gap: 0.7rem;
+  }
+
+  .couple__photo {
+    width: 128px;
+    height: 128px;
+  }
+
+  .couple__name {
+    font-size: 1.9rem;
+  }
+
+  .section {
+    padding: 3.2rem 1.5rem;
+  }
+
+  .rsvp__form,
+  .gift,
+  .event,
+  .couple__card {
+    padding: 2rem 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   3. HP LANDSCAPE / PHABLET (≥ 640px)
+   Mulai lega — countdown 4 kolom rapi, galeri 2–3 kolom
+   ========================================================================== */
+@media (min-width: 640px) {
+  .cover__frame {
+    max-width: 520px;
+    padding: 3rem 2rem;
+  }
+
+  .cover__names {
+    font-size: clamp(2.8rem, 9vw, 4rem);
+  }
+
+  .countdown {
+    gap: 0.55rem;
+  }
+
+  .countdown__item {
+    flex: 0 0 auto;
+    min-width: 68px;
+    padding: 0.8rem 0.5rem;
+  }
+
+  .countdown__num {
+    font-size: 1.5rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .gallery__item {
+    aspect-ratio: 4 / 5;
+  }
+
+  .section {
+    padding: 4rem 1.75rem;
+  }
+
+  .section__title {
+    font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+  }
+
+  .timeline {
+    padding-left: 2.4rem;
+  }
+
+  .timeline__item::before {
+    left: -2.4rem;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* ==========================================================================
+   4. TABLET PORTRAIT (≥ 768px)
+   Layout mulai dua kolom untuk kartu, timeline, dll.
+   ========================================================================== */
+@media (min-width: 768px) {
+  .section {
+    padding: 4.5rem 2rem;
+  }
+
+  .section__head {
+    max-width: 620px;
+    margin-bottom: 3rem;
+  }
+
+  .section__lead {
+    font-size: 1rem;
+  }
+
+  .couple {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+  }
+
+  .couple__amp {
+    font-size: 3.2rem;
+  }
+
+  .events {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .gifts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+  }
+
+  .gallery__item {
+    aspect-ratio: 4 / 5;
+  }
+
+  .rsvp__form {
+    padding: 2rem;
+    max-width: 560px;
+  }
+
+  .rsvp__list-wrap {
+    max-width: 560px;
+  }
+
+  .event .btn--sm,
+  .gift .btn--sm {
+    width: auto;
+    max-width: none;
+  }
+
+  .cover .btn {
+    width: auto;
+    max-width: none;
+  }
+
+  .countdown__item {
+    min-width: 78px;
+    padding: 0.9rem 0.6rem;
+  }
+
+  .countdown__num {
+    font-size: 1.65rem;
+  }
+
+  .hero__names {
+    font-size: clamp(2.4rem, 5.5vw, 3.4rem);
+  }
+
+  .music-toggle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.15rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .toast {
+    bottom: 6rem;
+  }
+}
+
+/* ==========================================================================
+   5. TABLET LANDSCAPE / SMALL DESKTOP (≥ 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .section {
+    padding: 5.5rem 2rem;
+  }
+
+  .section__title {
+    font-size: clamp(2rem, 3.5vw, 2.7rem);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .couple__photo {
+    width: 148px;
+    height: 148px;
+  }
+
+  .couple__name {
+    font-size: 2.1rem;
+  }
+
+  .timeline {
+    max-width: 640px;
+    padding-left: 2.75rem;
+  }
+
+  .timeline__item::before {
+    left: -2.75rem;
+  }
+
+  .event,
+  .gift,
+  .couple__card {
+    padding: 2.4rem 1.5rem;
+  }
+
+  .rsvp__form {
+    padding: 2.25rem 2.5rem;
+  }
+
+  .lightbox__figure img {
+    max-height: 78vh;
+  }
+}
+
+/* ==========================================================================
+   6. DESKTOP LEBAR (≥ 1280px)
+   ========================================================================== */
+@media (min-width: 1280px) {
+  .section {
+    padding-block: 7rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .container {
+    width: min(1080px, 100%);
+  }
+}
+
+/* ==========================================================================
+   7. HP SANGAT KECIL (≤ 360px) — iPhone SE, Galaxy J2 lama, dll.
+   ========================================================================== */
+@media (max-width: 360px) {
+  body {
+    font-size: 14px;
+  }
+
+  .cover {
+    padding: 1rem 0.75rem;
+  }
+
+  .cover__frame {
+    padding: 2rem 1rem;
+  }
+
+  .cover__names {
+    font-size: 2.2rem;
+  }
+
+  .cover__date {
+    font-size: 0.85rem;
+  }
+
+  .countdown__item {
+    padding: 0.6rem 0.25rem;
+    border-radius: 10px;
+  }
+
+  .countdown__num {
+    font-size: 1.1rem;
+  }
+
+  .countdown__label {
+    font-size: 0.45rem;
+    letter-spacing: 0.08em;
+  }
+
+  .section {
+    padding: 2.5rem 0.9rem;
+  }
+
+  .section__title {
+    font-size: 1.35rem;
+  }
+
+  .couple__photo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .couple__name {
+    font-size: 1.55rem;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .gallery__item {
+    aspect-ratio: 4 / 3;
+  }
+
+  .event,
+  .gift,
+  .couple__card {
+    padding: 1.6rem 1rem;
+  }
+
+  .rsvp__form {
+    padding: 1.25rem 0.95rem;
+  }
+
+  .btn {
+    font-size: 0.68rem;
+    padding: 0.85rem 1.4rem;
+    letter-spacing: 0.12em;
+  }
+
+  .music-toggle {
+    width: 42px;
+    height: 42px;
+    font-size: 0.95rem;
+  }
+
+  .toast {
+    font-size: 0.68rem;
+    padding: 0.65rem 0.95rem;
+  }
+}
+
+/* ==========================================================================
+   8. HP LANDSCAPE PENDEK (tinggi layar ≤ 520px)
+   Cover & hero jangan makan seluruh layar — user harus bisa scroll
+   ========================================================================== */
+@media (max-height: 560px) and (orientation: landscape) {
+  .cover {
+    padding: 1rem;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .cover__frame {
+    padding: 1.5rem 1.25rem;
+    margin-block: auto;
+  }
+
+  .cover__names {
+    font-size: 2.2rem;
+  }
+
+  .cover__date {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .cover__hint {
+    margin-top: 0.9rem;
+    font-size: 0.55rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-block: 3rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .countdown {
+    margin-top: 1rem;
+  }
+}
+
+/* ==========================================================================
+   9. Perangkat sentuh — hover dimatikan, tap state yang ditekankan
+   ========================================================================== */
+@media (hover: none) {
+  .couple__card:hover,
+  .event:hover,
+  .gift:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .couple__card:active,
+  .event:active,
+  .gift:active {
+    transform: scale(0.985);
+  }
+
+  .couple__card:hover .couple__photo {
+    transform: none;
+    box-shadow: 0 0 0 8px rgba(201, 162, 39, 0.12);
+  }
+
+  .gallery__item:hover img {
+    transform: none;
+  }
+
+  .gallery__item:active img {
+    transform: scale(1.05);
+  }
+
+  .btn--outline:hover {
+    background: transparent;
+    color: var(--espresso);
+    box-shadow: none;
+  }
+
+  .btn--gold:hover {
+    transform: none;
+    box-shadow: 0 10px 28px rgba(201, 162, 39, 0.35);
+  }
+
+  .btn--outline:active {
+    background: rgba(201, 162, 39, 0.15);
+  }
+}
+
+/* ==========================================================================
+   10. Preferensi aksesibilitas
+   ========================================================================== */
+
+/* Kurangi transparansi bila diminta */
+@media (prefers-reduced-transparency: reduce) {
+  .cover__frame,
+  .countdown__item {
+    background: rgba(36, 24, 17, 0.9);
+    backdrop-filter: none;
+  }
+}
+
+/* Kontras tinggi */
+@media (prefers-contrast: more) {
+  .section__eyebrow,
+  .cover__eyebrow,
+  .hero__eyebrow {
+    color: #7a5b00;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    border-color: #5a4030;
+  }
+
+  .muted,
+  .cover__hint,
+  .rsvp__note {
+    color: #4a3527;
+  }
+}
+
+/* ==========================================================================
+   11. Mode cetak
+   ========================================================================== */
+@media print {
+  .cover,
+  .music-toggle,
+  .toast,
+  .lightbox,
+  .hero__scroll,
+  .rsvp__form,
+  .hero__bg,
+  .hero__overlay {
+    display: none !important;
+  }
+
+  .invitation {
+    display: block !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .section,
+  .footer,
+  .couple__card,
+  .event,
+  .gift,
+  .rsvp__form {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border-color: #999 !important;
+    page-break-inside: avoid;
+  }
+
+  .reveal,
+  .reveal--left,
+  .reveal--right,
+  .reveal--scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section__title,
+  .couple__name,
+  .event__date,
+  .timeline__title {
+    color: #000 !important;
+  }
+}
+
+/* ==========================================================================
+   12. Ukuran layar super lebar (≥ 1600px) — jaga agar konten tetap terpusat
+   ========================================================================== */
+@media (min-width: 1600px) {
+  .container {
+    width: min(1140px, 100%);
+  }
+
+  .hero__content {
+    width: min(760px, 100%);
+  }
+}

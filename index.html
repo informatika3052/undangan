@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3B2A20" />
+    <title>Undangan Pernikahan — Renaldi &amp; Ayu</title>
+    <meta
+      name="description"
+      content="Undangan pernikahan Renaldi Dwi Kasiadi &amp; Tia Ayu Lestari, 10 Januari 2027."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animation.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <noscript>
+      <style>
+        .cover {
+          display: none !important;
+        }
+        .invitation {
+          display: block !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+
+  <body class="is-locked">
+    <!-- Musik latar (ganti file di assets/music.mp3) -->
+    <audio id="bg-music" preload="none" loop>
+      <source src="assets/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- ==================== COVER ==================== -->
+    <section class="cover" id="cover" aria-label="Sampul undangan">
+      <div class="cover__glow" aria-hidden="true"></div>
+
+      <div class="cover__frame reveal">
+        <p class="cover__eyebrow">The Wedding Of</p>
+
+        <h1 class="cover__names">Renaldi <span class="amp">&amp;</span> Ayu</h1>
+
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <span class="ornament__diamond"></span>
+          <span class="ornament__line"></span>
+        </div>
+
+        <p class="cover__date">Minggu, 10 Januari 2027</p>
+
+        <button class="btn btn--gold" id="open-invitation" type="button">
+          Buka Undangan
+        </button>
+
+        <p class="cover__hint">
+          Mohon maaf apabila ada kesalahan penulisan nama dan gelar
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== ISI UNDANGAN ==================== -->
+    <main class="invitation" id="invitation" hidden>
+      <!-- ---------- HERO ---------- -->
+      <section class="hero" id="home">
+        <div
+          class="hero__bg"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80&quot;);
+          "
+          aria-hidden="true"
+        ></div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="hero__eyebrow reveal">Undangan Pernikahan</p>
+
+          <h2 class="hero__names reveal" style="--delay: 0.1s">
+            Renaldi &amp; Ayu
+          </h2>
+
+          <p class="hero__date reveal" style="--delay: 0.2s">
+            Minggu, 10 Januari 2027
+          </p>
+
+          <div
+            class="countdown reveal"
+            id="countdown"
+            data-target="2027-01-10T11:00:00+07:00"
+            style="--delay: 0.3s"
+          >
+            <div class="countdown__item">
+              <span class="countdown__num" id="cd-days">00</span>
+              <span class="countdown__label">Hari</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__num" id="cd-hours">00</span>
+              <span class="countdown__label">Jam</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__num" id="cd-minutes">00</span>
+              <span class="countdown__label">Menit</span>
+            </div>
+            <div class="countdown__item">
+              <span class="countdown__num" id="cd-seconds">00</span>
+              <span class="countdown__label">Detik</span>
+            </div>
+          </div>
+
+          <p class="countdown__note" id="cd-note"></p>
+
+          <a class="hero__scroll" href="#quote" aria-label="Gulir ke bawah">
+            <span aria-hidden="true">⌄</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ---------- QUOTE ---------- -->
+      <section class="section section--quote" id="quote">
+        <div class="container">
+          <div class="quote reveal">
+            <p class="quote__arabic" lang="ar" dir="rtl">
+              وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا
+              لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
+            </p>
+            <p class="quote__translation">
+              “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan
+              untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapat
+              ketenangan dan ketentraman, dan dijadikan-Nya di antara kamu rasa
+              kasih dan sayang.”
+            </p>
+            <p class="quote__source">— QS. Ar-Rum: 21</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- MEMPELAI ---------- -->
+      <section class="section section--couple" id="couple">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Bismillahirrahmanirrahim</p>
+            <h2 class="section__title">Mempelai</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+            <p class="section__lead">
+              Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud
+              menyelenggarakan pernikahan putra dan putri kami.
+            </p>
+          </header>
+
+          <div class="couple">
+            <article class="couple__card reveal" style="--delay: 0.05s">
+              <img
+                class="couple__photo"
+                src="assets/images/gallery/img4.webp"
+                alt="Foto Tia Ayu Lestari"
+                loading="lazy"
+              />
+              <h3 class="couple__name">Tia Ayu Lestari</h3>
+              <p class="couple__role">Putri dari</p>
+              <p class="couple__parents">
+                Bapak H. Asir<br />&amp; Ibu Hj. Suma'iyah
+              </p>
+              <p class="couple__ig">@TiaAyuLestari</p>
+            </article>
+
+            <div
+              class="couple__amp reveal"
+              style="--delay: 0.1s"
+              aria-hidden="true"
+            >
+              &amp;
+            </div>
+
+            <article class="couple__card reveal" style="--delay: 0.15s">
+              <img
+                class="couple__photo"
+                src="assets/images/gallery/img7.webp"
+                alt="Foto Tia Ayu Lestari"
+                loading="lazy"
+              />
+              <h3 class="couple__name">Renaldi Dwi Kasiadi</h3>
+              <p class="couple__roTia le">Putra dari</p>
+              <p class="couple__parents">
+                Bapak Imam Kasiadi<br />&amp; Ibu Rusmiati
+              </p>
+              <p class="couple__ig">@RenaldiDwiKasiadi</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- ACARA ---------- -->
+      <section class="section section--event" id="event">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Save The Date</p>
+            <h2 class="section__title">Rangkaian Acara</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+          </header>
+
+          <div class="events">
+            <article class="event reveal" style="--delay: 0.05s">
+              <p class="event__tag">Akad Nikah</p>
+              <p class="event__date">Minggu, 10 Januari 2027</p>
+              <p class="event__time">09.00 – 10.30 WIB</p>
+              <p class="event__venue">Masjid Agung Al-Azhar</p>
+              <p class="event__address">
+                Jl. Sisingamangaraja No. 1, Kebayoran Baru,<br />Jakarta Selatan
+              </p>
+              <a
+                class="btn btn--outline btn--sm"
+                href="https://www.google.com/maps/search/?api=1&query=Masjid+Agung+Al-Azhar+Jakarta"
+                target="_blank"
+                rel="noopener"
+                >Lihat Lokasi</a
+              >
+            </article>
+
+            <article class="event reveal" style="--delay: 0.15s">
+              <p class="event__tag">Resepsi</p>
+              <p class="event__date">Minggu, 10 Januari 2027</p>
+              <p class="event__time">11.00 – 14.00 WIB</p>
+              <p class="event__venue">Ballroom Hotel Grand Kemang</p>
+              <p class="event__address">
+                Jl. Kemang Raya No. 2H, Bangka,<br />Jakarta Selatan
+              </p>
+              <a
+                class="btn btn--outline btn--sm"
+                href="https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Kemang+Jakarta"
+                target="_blank"
+                rel="noopener"
+                >Lihat Lokasi</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- LOVE STORY ---------- -->
+      <section class="section section--story" id="story">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Our Journey</p>
+            <h2 class="section__title">Cerita Kami</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+          </header>
+
+          <ol class="timeline">
+            <li class="timeline__item reveal">
+              <p class="timeline__year">2019</p>
+              <h3 class="timeline__title">Pertama Bertemu</h3>
+              <p class="timeline__text">
+                Dipertemukan di sebuah acara kampus. Obrolan singkat tentang
+                kopi ternyata menjadi awal dari segalanya.
+              </p>
+            </li>
+            <li class="timeline__item reveal" style="--delay: 0.08s">
+              <p class="timeline__year">2021</p>
+              <h3 class="timeline__title">Mulai Menjalin</h3>
+              <p class="timeline__text">
+                Setelah dua tahun berteman, kami memutuskan untuk saling
+                mengenal lebih dalam dan saling menguatkan.
+              </p>
+            </li>
+            <li class="timeline__item reveal" style="--delay: 0.16s">
+              <p class="timeline__year">2024</p>
+              <h3 class="timeline__title">Lamaran</h3>
+              <p class="timeline__text">
+                Dengan izin dan doa kedua keluarga, kami mengikat janji untuk
+                melangkah bersama menuju jenjang pernikahan.
+              </p>
+            </li>
+            <li class="timeline__item reveal" style="--delay: 0.24s">
+              <p class="timeline__year">2026</p>
+              <h3 class="timeline__title">Menikah</h3>
+              <p class="timeline__text">
+                Hari bahagia yang kami nantikan. Kami mengundang Anda untuk
+                menjadi saksi dan mendoakan kami.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ---------- GALERI ---------- -->
+      <section class="section section--gallery" id="gallery">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Our Moments</p>
+            <h2 class="section__title">Galeri</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+          </header>
+
+          <div class="gallery" id="gallery-grid">
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.05s"
+              data-caption="Momen prewedding di Bali"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                alt="Foto prewedding 1"
+                loading="lazy"
+              />
+            </button>
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.1s"
+              data-caption="Sore berdua"
+            >
+              <img src="assets/images/gallery/img1.webp" loading="lazy" />
+            </button>
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.15s"
+              data-caption="Senyum bahagia"
+            >
+              <img src="assets/images/gallery/img2.webp" loading="lazy" />
+            </button>
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.2s"
+              data-caption="Momen lamaran"
+            >
+              <img src="assets/images/gallery/img3.webp" loading="lazy" />
+            </button>
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.25s"
+              data-caption="Kebersamaan kami"
+            >
+              <img src="assets/images/gallery/img5.webp" loading="lazy" />
+            </button>
+            <button
+              class="gallery__item reveal"
+              type="button"
+              style="--delay: 0.3s"
+              data-caption="Menuju hari bahagia"
+            >
+              <img
+                src="assets/images/gallery/img6.webp"
+                alt="Foto prewedding 6"
+                loading="lazy"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- GIFT ---------- -->
+      <section class="section section--gift" id="gift">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Tanda Kasih</p>
+            <h2 class="section__title">Kirim Hadiah</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+            <p class="section__lead">
+              Doa restu Anda adalah hadiah terindah bagi kami. Namun bila ingin
+              memberi tanda kasih, kami sediakan informasi berikut.
+            </p>
+          </header>
+
+          <div class="gifts">
+            <article class="gift reveal" style="--delay: 0.05s">
+              <p class="gift__bank">Bank BCA</p>
+              <p class="gift__number">1234567890</p>
+              <p class="gift__holder">a.n. Renaldi Dwi Kasiadi</p>
+              <button
+                class="btn btn--outline btn--sm"
+                type="button"
+                data-copy="1234567890"
+              >
+                Salin Nomor
+              </button>
+            </article>
+
+            <article class="gift reveal" style="--delay: 0.12s">
+              <p class="gift__bank">Bank Mandiri</p>
+              <p class="gift__number">9876543210</p>
+              <p class="gift__holder">a.n. Tia Ayu Lestari</p>
+              <button
+                class="btn btn--outline btn--sm"
+                type="button"
+                data-copy="9876543210"
+              >
+                Salin Nomor
+              </button>
+            </article>
+
+            <article class="gift reveal" style="--delay: 0.19s">
+              <p class="gift__bank">E-Wallet (GoPay / OVO)</p>
+              <p class="gift__number">0812 3456 7890</p>
+              <p class="gift__holder">a.n. Renaldi Dwi Kasiadi</p>
+              <button
+                class="btn btn--outline btn--sm"
+                type="button"
+                data-copy="081234567890"
+              >
+                Salin Nomor
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RSVP ---------- -->
+      <section class="section section--rsvp" id="rsvp">
+        <div class="container">
+          <header class="section__head reveal">
+            <p class="section__eyebrow">Konfirmasi</p>
+            <h2 class="section__title">RSVP &amp; Ucapan</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="ornament__line"></span>
+              <span class="ornament__diamond"></span>
+              <span class="ornament__line"></span>
+            </div>
+            <p class="section__lead">
+              Mohon konfirmasi kehadiran Anda dan titipkan doa terbaik untuk
+              kami.
+            </p>
+          </header>
+
+          <form class="rsvp__form reveal" id="rsvp-form" novalidate>
+            <div class="field">
+              <label for="rsvp-name">Nama</label>
+              <input
+                id="rsvp-name"
+                name="name"
+                type="text"
+                placeholder="Nama lengkap"
+                autocomplete="name"
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="rsvp-status">Kehadiran</label>
+              <select id="rsvp-status" name="status" required>
+                <option value="" selected disabled>Pilih kehadiran</option>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+                <option value="Masih Ragu">Masih Ragu</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="rsvp-message">Ucapan &amp; Doa</label>
+              <textarea
+                id="rsvp-message"
+                name="message"
+                rows="3"
+                placeholder="Tulis doa terbaik Anda..."
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn btn--gold" type="submit">Kirim Ucapan</button>
+
+            <p class="rsvp__note">
+              Ucapan tersimpan di perangkat ini. Hubungkan ke backend/Google
+              Sheets agar tersimpan permanen.
+            </p>
+          </form>
+
+          <div class="rsvp__list-wrap reveal">
+            <h3 class="rsvp__list-title">
+              Ucapan Terkini <span class="rsvp__count" id="rsvp-count">0</span>
+            </h3>
+            <ul class="rsvp__list" id="rsvp-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- PENUTUP ---------- -->
+      <footer class="footer" id="closing">
+        <div class="container footer__inner reveal">
+          <p class="footer__eyebrow">Terima Kasih</p>
+          <h2 class="footer__title">Renaldi &amp; Ayu</h2>
+          <div class="ornament ornament--light" aria-hidden="true">
+            <span class="ornament__line"></span>
+            <span class="ornament__diamond"></span>
+            <span class="ornament__line"></span>
+          </div>
+          <p class="footer__text">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+          </p>
+          <p class="footer__copy">
+            © <span id="year">2026</span> Renaldi &amp; Ayu
+          </p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="Pratinjau foto"
+    >
+      <button
+        class="lightbox__close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Tutup"
+      >
+        ×
+      </button>
+      <button
+        class="lightbox__nav lightbox__nav--prev"
+        id="lightbox-prev"
+        type="button"
+        aria-label="Sebelumnya"
+      >
+        ‹
+      </button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <button
+        class="lightbox__nav lightbox__nav--next"
+        id="lightbox-next"
+        type="button"
+        aria-label="Berikutnya"
+      >
+        ›
+      </button>
+    </div>
+
+    <!-- ==================== KONTROL MUSIK ==================== -->
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      type="button"
+      aria-label="Putar atau jeda musik"
+      aria-pressed="false"
+    >
+      <span class="music-toggle__icon" aria-hidden="true">♪</span>
+    </button>
+
+    <!-- ==================== TOAST ==================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/rsvp.js"></script>
+    <script src="js/gift.js"></script>
+  </body>
+</html>
