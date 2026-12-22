@@ -16,6 +16,6 @@
   if (welcomeEl) {
     setTimeout(function () {
       welcomeEl.classList.add("is-hidden");
-    }, 1800); // lama tampil 1,8 detik — silakan disesuaikan
+    }, 1000); // lama tampil 1,8 detik — silakan disesuaikan
   }
 })();
