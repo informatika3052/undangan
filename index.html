@@ -43,6 +43,11 @@
       <source src="assets/music.mp3" type="audio/mpeg" />
     </audio>
 
+    <!-- Layar sambutan: nama diisi dari URL -->
+    <div class="welcome-screen" id="welcome-screen">
+      <p class="welcome-screen__text" id="welcome-text"></p>
+    </div>
+
     <!-- ==================== COVER ==================== -->
     <section class="cover" id="cover" aria-label="Sampul undangan">
       <div class="cover__glow" aria-hidden="true"></div>
@@ -194,9 +199,9 @@
                 loading="lazy"
               />
               <h3 class="couple__name">Renaldi Dwi Kasiadi</h3>
-              <p class="couple__roTia le">Putra dari</p>
+              <p class="couple__role">Putra dari</p>
               <p class="couple__parents">
-                Bapak Imam Kasiadi<br />&amp; Ibu Rusmiati
+                Bapak Imam Kasiadi<br />&amp; Ibu Rusmiyati
               </p>
               <p class="couple__ig">@RenaldiDwiKasiadi</p>
             </article>
@@ -239,7 +244,9 @@
               <p class="event__tag">Resepsi</p>
               <p class="event__date">Minggu, 10 Januari 2027</p>
               <p class="event__time">11.00 – 14.00 WIB</p>
-              <p class="event__venue">Ballroom Hotel Grand Kemang</p>
+              <p class="event__venue">
+                Gedung Serbaguna RW VI Cempaka Tegalsari
+              </p>
               <p class="event__address">
                 Balai RW06, Jl. Cempaka 25 Gedung, Tegalsari, Kec. Tegalsari
                 <br />Surabaya, Jawa Timur 60262
@@ -592,5 +599,6 @@
     <script src="js/music.js"></script>
     <script src="js/rsvp.js"></script>
     <script src="js/gift.js"></script>
+    <script src="js/welcome.js"></script>
   </body>
 </html>
