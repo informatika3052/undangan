@@ -21,6 +21,7 @@
   if (!lightbox || !imgEl) return;
 
   var currentIndex = 0;
+  var lastFocused = null;
 
   function show(index) {
     currentIndex = (index + items.length) % items.length;
@@ -29,6 +30,12 @@
     var source = item.querySelector("img");
 
     if (!source) return;
+
+    // Simpan elemen fokus sebelumnya hanya saat lightbox baru dibuka
+    // (bukan saat navigasi prev/next — fokus akan selalu kembali ke tombol close)
+    if (!lightbox.classList.contains("is-open")) {
+      lastFocused = document.activeElement;
+    }
 
     imgEl.src = source.src;
     imgEl.alt = source.alt || "";
@@ -48,6 +55,12 @@
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("is-locked");
+
+    // Kembalikan fokus ke pemicu agar pengguna keyboard tidak "hilang"
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+    lastFocused = null;
   }
 
   /* --- Event listener --- */

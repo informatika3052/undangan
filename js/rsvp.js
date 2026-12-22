@@ -28,7 +28,7 @@
       name: "Sinta Maharani",
       status: "Hadir",
       message:
-        "Selamat menempuh hidup baru, Raka dan Anindya! Bahagia selalu ya.",
+        "Selamat menempuh hidup baru, Renol dan Ayu! Bahagia selalu ya.",
       time: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
     },
     {

@@ -2,20 +2,30 @@
   "use strict";
 
   var path = window.location.pathname; // contoh: "/firman"
-  var segments = path.split("/").filter(Boolean); // ["firman"]
-  var name = segments[0] ? decodeURIComponent(segments[0]) : "";
+  var segments = path.split("/").filter(Boolean);
 
-  var greeting = name ? "Halo  " + name : "Halo ";
+  // Buang segmen terakhir bila berupa nama file (index.html, .htm, dll.)
+  if (
+    segments.length &&
+    /\.[a-z0-9]{2,}$/i.test(segments[segments.length - 1])
+  ) {
+    segments.pop();
+  }
+
+  var name = segments.length
+    ? decodeURIComponent(segments[segments.length - 1])
+    : "";
+
+  var greeting = name ? "Halo, " + name : "Halo, ";
 
   var welcomeEl = document.getElementById("welcome-screen");
   var textEl = document.getElementById("welcome-text");
 
   if (textEl) textEl.textContent = greeting;
 
-  // Tampilkan sebentar, lalu pudar agar konten utama terlihat
   if (welcomeEl) {
     setTimeout(function () {
       welcomeEl.classList.add("is-hidden");
-    }, 1000); // lama tampil 1,8 detik — silakan disesuaikan
+    }, 1000); // tampil 1 detik
   }
 })();

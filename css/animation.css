@@ -454,23 +454,17 @@
   transform: scale(1);
 }
 
-/* Garis vertikal tumbuh */
+/* Garis vertikal tumbuh saat .timeline mendapat class .is-visible
+   (dipicu oleh IntersectionObserver karena <ol> kini punya .reveal) */
 .timeline::before {
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 1.2s var(--ease);
 }
 
-.timeline.is-visible::before,
-.timeline__item.is-visible:last-of-type ~ .timeline::before {
+.timeline.is-visible::before {
   transform: scaleY(1);
 }
-
-/* Fallback: garis tumbuh saat item pertama terlihat */
-.timeline__item.is-visible ~ .timeline::before {
-  transform: scaleY(1);
-}
-
 /* --------------------------------------------------------------------------
    9. Galeri — masuk bertahap, zoom lembut, ring emas
    -------------------------------------------------------------------------- */

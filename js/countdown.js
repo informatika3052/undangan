@@ -8,7 +8,7 @@
   var root = document.getElementById("countdown");
   if (!root) return;
 
-  var targetStr = root.dataset.target || "2026-02-14T09:00:00+07:00";
+  var targetStr = root.dataset.target || "2027-01-10T11:00:00+07:00";
   var targetTime = new Date(targetStr).getTime();
 
   var el = {
@@ -20,9 +20,17 @@
 
   var noteEl = document.getElementById("cd-note");
   var timer = null;
+  var isDone = false;
 
   function pad(n) {
     return String(n).padStart(2, "0");
+  }
+
+  function stop() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
   }
 
   function render() {
@@ -31,6 +39,8 @@
 
     if (isNaN(targetTime)) {
       if (noteEl) noteEl.textContent = "Tanggal acara belum diatur.";
+      isDone = true;
+      stop();
       return;
     }
 
@@ -43,10 +53,8 @@
       root.classList.add("is-done");
       if (noteEl) noteEl.textContent = "Hari bahagia telah tiba 🎉";
 
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
+      isDone = true;
+      stop();
       return;
     }
 
@@ -67,19 +75,26 @@
     if (el.seconds) el.seconds.textContent = pad(seconds);
   }
 
-  render();
-  timer = setInterval(render, 1000);
+  function start() {
+    if (timer || isDone) return;
+    render();
+    // render() bisa saja menandai isDone (tanggal salah / sudah lewat)
+    if (!isDone) {
+      timer = setInterval(render, 1000);
+    }
+  }
 
-  // Hentikan timer saat tab tidak aktif untuk menghemat baterai
+  // Mulai hanya saat undangan dibuka — #countdown awalnya di dalam
+  // <main id="invitation" hidden>, jadi timer tidak perlu jalan sebelum itu.
+  document.addEventListener("invitation:open", start);
+
+  // Hentikan saat tab tidak aktif (hemat baterai),
+  // lanjutkan saat kembali — tapi jangan pernah restart bila sudah selesai.
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    } else if (!timer) {
-      render();
-      timer = setInterval(render, 1000);
+      stop();
+    } else if (!timer && !isDone) {
+      start();
     }
   });
 })();
